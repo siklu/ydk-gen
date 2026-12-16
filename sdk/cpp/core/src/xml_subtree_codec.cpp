@@ -94,8 +94,10 @@ static xmlNodePtr create_and_populate_xml_node(const Entity &entity,
                                                xmlNodePtr parent_xml_node,
                                                const xmlChar *content,
                                                const std::string &yang_name) {
+  // xmlNewChild() takes content that is already escaped, and drops a value
+  // with a bare '&'
   xmlNodePtr child =
-      xmlNewChild(parent_xml_node, NULL, to_xmlchar(yang_name), content);
+      xmlNewTextChild(parent_xml_node, NULL, to_xmlchar(yang_name), content);
 
   // We only set top level entities' namespace. namespace is not required for
   // other entities.
